@@ -3,6 +3,10 @@ datasets/
 runs/
 venv/
 weights
+output
 
 # models
 *.pt
+
+# python cache
+*.pyc
