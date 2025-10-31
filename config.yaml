@@ -1,0 +1,72 @@
+# Your Roboflow Dataset Configuration
+roboflow:
+  api_key: "6hDTOc0yOA4azcsttmgz"
+  workspace: "plate-6s8mb"
+  project: "plate-mvb0h"
+  version: 1
+  format: "yolo11"  # Can also use yolov8
+
+# Model Configuration
+model:
+  architecture: "yolo11n"  # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x, yolo11n, yolo11s, yolo11m
+  pretrained: true
+  input_size: 640
+
+# Training Hyperparameters (Optimized for License Plates)
+training:
+  epochs: 150              # More epochs for better convergence
+  batch_size: 32           # Adjust based on GPU: 8 (4GB), 16 (8GB), 32 (12GB+)
+  learning_rate: 0.001
+  patience: 50             # Early stopping
+  
+  # Optimizer
+  optimizer: "auto"        # auto, SGD, Adam, AdamW
+  momentum: 0.937
+  weight_decay: 0.0005
+  
+  # Augmentation (Optimized for plates)
+  augment: true
+  hsv_h: 0.015            # Hue variation
+  hsv_s: 0.7              # Saturation variation
+  hsv_v: 0.4              # Brightness variation
+  degrees: 5.0            # Slight rotation for angled plates
+  translate: 0.1          # Translation
+  scale: 0.5              # Scale variation
+  shear: 2.0              # Shear for perspective
+  perspective: 0.0001     # Perspective transform
+  flipud: 0.0             # No vertical flip for plates
+  fliplr: 0.5             # Horizontal flip OK
+  mosaic: 1.0             # Mosaic augmentation
+  mixup: 0.1              # Mixup augmentation
+  copy_paste: 0.1         # Copy-paste augmentation
+  
+  # Loss weights
+  box: 7.5                # Box loss gain
+  cls: 0.5                # Class loss gain
+  dfl: 1.5                # DFL loss gain
+
+# Validation
+validation:
+  conf_threshold: 0.25    # Confidence threshold
+  iou_threshold: 0.45     # IoU threshold for NMS
+  max_det: 300            # Maximum detections per image
+
+# Hardware
+hardware:
+  device: "0"             # GPU device (0, 1, 2, etc. or 'cpu')
+  workers: 8              # Number of dataloader workers
+  amp: true               # Automatic Mixed Precision
+
+# Paths
+paths:
+  project: "runs/train"
+  name: "license_plate_detector"
+  exist_ok: false
+  save_dir: "weights"
+
+# Logging
+logging:
+  tensorboard: true
+  save_period: 10         # Save checkpoint every N epochs
+  verbose: true
+  plots: true             # Generate training plots
