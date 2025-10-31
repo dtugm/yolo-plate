@@ -1,0 +1,29 @@
+Precision: !!python/object/apply:numpy._core.multiarray.scalar
+- &id001 !!python/object/apply:numpy.dtype
+  args:
+  - f8
+  - false
+  - true
+  state: !!python/tuple
+  - 3
+  - <
+  - null
+  - null
+  - null
+  - -1
+  - -1
+  - 0
+- !!binary |
+  ec6UaaZC7z8=
+Recall: !!python/object/apply:numpy._core.multiarray.scalar
+- *id001
+- !!binary |
+  5QpicgUx6T8=
+mAP50: !!python/object/apply:numpy._core.multiarray.scalar
+- *id001
+- !!binary |
+  tCNlNxQd7T8=
+mAP50-95: !!python/object/apply:numpy._core.multiarray.scalar
+- *id001
+- !!binary |
+  8hDn4mrX6T8=
